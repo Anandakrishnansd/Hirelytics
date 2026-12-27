@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hirelytics · Résumé evidence</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:3rem 5%;max-width:1120px;background:#f6f6ef;color:#172e28;font:16px/1.5 system-ui}
+header,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #c4d0c5;padding-bottom:18px;font-size:20px}
+h1{font:normal clamp(38px,6vw,66px)/1.02 Georgia;margin:42px 0 12px;letter-spacing:-.04em}
+p,small{color:#506158}form{margin:28px 0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{font-weight:650}textarea{display:block;width:100%;padding:16px;margin-top:8px;font:normal 16px/1.55 system-ui;border:1px solid #b7c6ba;border-radius:12px;resize:vertical}
+button{background:#185442;color:white;border:0;cursor:pointer;padding:11px 18px;font:600 15px system-ui;border-radius:30px}
+button:hover{background:#276d58}button.secondary,#history button{background:#dfeae0;color:#184536}
+.bar{grid-column:1/-1}section{background:white;padding:24px;border-radius:14px;margin-top:24px;overflow-wrap:anywhere}
+section:empty{display:none}article{border-top:1px solid #dde5dc;padding:12px 0}strong{display:block;color:#126a51;font-size:38px}
+.missing{color:#94430e}#history{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}summary{cursor:pointer}
+@media(max-width:640px){form{grid-template-columns:1fr}textarea{height:150px}}
+</style></head>
+<body><header><b>Hirelytics</b><button class="secondary" id="example">Load example</button></header>
+<h1>Where’s the evidence?</h1>
+<p>Check which technical skills in a job description appear in your résumé. Inspect each match before editing.</p>
+<form>
+<label>Job description<textarea id="job" required maxlength="40000" rows="9" placeholder="Paste the role requirements"></textarea></label>
+<label>Résumé<textarea id="resume" required maxlength="40000" rows="9" placeholder="Paste your project and experience bullets"></textarea></label>
+<div class="bar"><small>Only skill names and match flags are saved on this computer.</small><button type="submit">Check evidence →</button></div>
+</form>
+<details><summary>Recognized skills</summary><p id="catalog"></p></details>
+<section id="result" aria-live="polite"></section>
+<section><div class="bar"><b>Recent checks</b><button class="secondary" id="clear">Clear history</button></div><div id="history"></div><small role="status"></small></section>
+<script type="module" src="/app.mjs"></script></body></html>
